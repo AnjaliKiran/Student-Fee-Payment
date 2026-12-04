@@ -1,0 +1,275 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Count 5 /Kids [6 0 R 8 0 R 10 0 R 12 0 R 14 0 R] >>
+endobj
+3 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+4 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica-Bold >>
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Courier >>
+endobj
+6 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 7 0 R >>
+endobj
+7 0 obj
+<< /Length 3570 >>
+stream
+0.07 0.15 0.26 rg 0 760 595 82 re f
+0.77 0.86 1 rg BT /F2 11 Tf 1 0 0 1 42 810 Tm (ACADEMIC ERP  /  STUDENT FEE PAYMENT) Tj ET
+1 1 1 rg BT /F2 22 Tf 1 0 0 1 42 778 Tm (Conceptual design) Tj ET
+0.11 0.17 0.26 rg BT /F2 16 Tf 1 0 0 1 42 726 Tm (Fee module class diagram) Tj ET
+0.11 0.17 0.26 rg BT /F1 11 Tf 1 0 0 1 42 704 Tm (Scope follows the Students, Bills, Student_Bills and Student_Payment classes.) Tj ET
+0.93 0.96 0.99 rg 48 505 192 134 re f
+0.13 0.29 0.51 rg 48 611 192 28 re f
+1 1 1 rg BT /F2 12 Tf 1 0 0 1 58 621 Tm (Student) Tj ET
+0.11 0.17 0.26 rg BT /F1 10 Tf 1 0 0 1 58 595 Tm (studentId) Tj ET
+0.11 0.17 0.26 rg BT /F1 10 Tf 1 0 0 1 58 582 Tm (rollNumber) Tj ET
+0.11 0.17 0.26 rg BT /F1 10 Tf 1 0 0 1 58 569 Tm (firstName / lastName) Tj ET
+0.11 0.17 0.26 rg BT /F1 10 Tf 1 0 0 1 58 556 Tm (email) Tj ET
+0.93 0.96 0.99 rg 353 505 192 134 re f
+0.13 0.29 0.51 rg 353 611 192 28 re f
+1 1 1 rg BT /F2 12 Tf 1 0 0 1 363 621 Tm (StudentBill) Tj ET
+0.11 0.17 0.26 rg BT /F1 10 Tf 1 0 0 1 363 595 Tm (id) Tj ET
+0.11 0.17 0.26 rg BT /F1 10 Tf 1 0 0 1 363 582 Tm (studentId) Tj ET
+0.11 0.17 0.26 rg BT /F1 10 Tf 1 0 0 1 363 569 Tm (billId) Tj ET
+0.93 0.96 0.99 rg 353 292 192 134 re f
+0.13 0.29 0.51 rg 353 398 192 28 re f
+1 1 1 rg BT /F2 12 Tf 1 0 0 1 363 408 Tm (Bill) Tj ET
+0.11 0.17 0.26 rg BT /F1 10 Tf 1 0 0 1 363 382 Tm (id) Tj ET
+0.11 0.17 0.26 rg BT /F1 10 Tf 1 0 0 1 363 369 Tm (description) Tj ET
+0.11 0.17 0.26 rg BT /F1 10 Tf 1 0 0 1 363 356 Tm (amount) Tj ET
+0.11 0.17 0.26 rg BT /F1 10 Tf 1 0 0 1 363 343 Tm (billDate) Tj ET
+0.11 0.17 0.26 rg BT /F1 10 Tf 1 0 0 1 363 330 Tm (deadline) Tj ET
+0.93 0.96 0.99 rg 48 292 192 134 re f
+0.13 0.29 0.51 rg 48 398 192 28 re f
+1 1 1 rg BT /F2 12 Tf 1 0 0 1 58 408 Tm (StudentPayment) Tj ET
+0.11 0.17 0.26 rg BT /F1 10 Tf 1 0 0 1 58 382 Tm (id) Tj ET
+0.11 0.17 0.26 rg BT /F1 10 Tf 1 0 0 1 58 369 Tm (description) Tj ET
+0.11 0.17 0.26 rg BT /F1 10 Tf 1 0 0 1 58 356 Tm (amount) Tj ET
+0.11 0.17 0.26 rg BT /F1 10 Tf 1 0 0 1 58 343 Tm (paymentDate) Tj ET
+0.11 0.17 0.26 rg BT /F1 10 Tf 1 0 0 1 58 330 Tm (requestId) Tj ET
+0.33 0.42 0.55 RG 1 w 240 567 m 353 567 l S
+0.11 0.17 0.26 rg BT /F1 10 Tf 1 0 0 1 249 579 Tm (1) Tj ET
+0.11 0.17 0.26 rg BT /F1 10 Tf 1 0 0 1 321 579 Tm (0..*) Tj ET
+0.33 0.42 0.55 RG 1 w 445 505 m 445 426 l S
+0.11 0.17 0.26 rg BT /F1 10 Tf 1 0 0 1 454 486 Tm (0..*) Tj ET
+0.11 0.17 0.26 rg BT /F1 10 Tf 1 0 0 1 454 433 Tm (1) Tj ET
+0.33 0.42 0.55 RG 1 w 353 528 m 298 528 l S
+0.33 0.42 0.55 RG 1 w 298 528 m 298 360 l S
+0.33 0.42 0.55 RG 1 w 298 360 m 240 360 l S
+0.11 0.17 0.26 rg BT /F1 10 Tf 1 0 0 1 332 536 Tm (1) Tj ET
+0.11 0.17 0.26 rg BT /F1 10 Tf 1 0 0 1 246 370 Tm (0..*) Tj ET
+0.11 0.17 0.26 rg BT /F2 13 Tf 1 0 0 1 42 254 Tm (Association rules) Tj ET
+0.11 0.17 0.26 rg BT /F1 11 Tf 1 0 0 1 42 230 Tm (A StudentBill assigns one Bill to one Student. Each pair appears at most once.) Tj ET
+0.11 0.17 0.26 rg BT /F1 11 Tf 1 0 0 1 42 211 Tm (The same Bill can be assigned to multiple students. Different bill amounts) Tj ET
+0.11 0.17 0.26 rg BT /F1 11 Tf 1 0 0 1 42 194 Tm (are represented by separate Bill records.) Tj ET
+0.11 0.17 0.26 rg BT /F1 11 Tf 1 0 0 1 42 174 Tm (Each StudentPayment belongs to exactly one assignment and records one instalment.) Tj ET
+0.11 0.17 0.26 rg BT /F1 11 Tf 1 0 0 1 42 154 Tm (Payment status and outstanding balance are calculated from ledger entries.) Tj ET
+0.33 0.42 0.55 RG 1 w 42 44 m 553 44 l S
+0.11 0.17 0.26 rg BT /F1 9 Tf 1 0 0 1 42 27 Tm (ESD mini project  |  Database design) Tj ET
+0.11 0.17 0.26 rg BT /F1 9 Tf 1 0 0 1 520 27 Tm (1) Tj ET
+endstream
+endobj
+8 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 9 0 R >>
+endobj
+9 0 obj
+<< /Length 2924 >>
+stream
+0.07 0.15 0.26 rg 0 760 595 82 re f
+0.77 0.86 1 rg BT /F2 11 Tf 1 0 0 1 42 810 Tm (ACADEMIC ERP  /  STUDENT FEE PAYMENT) Tj ET
+1 1 1 rg BT /F2 22 Tf 1 0 0 1 42 778 Tm (Logical design) Tj ET
+0.11 0.17 0.26 rg BT /F2 16 Tf 1 0 0 1 42 726 Tm (Object-relational mapping) Tj ET
+0.11 0.17 0.26 rg BT /F1 11 Tf 1 0 0 1 42 704 Tm (JDBC row mappers interpret the Academic-ERP fee tables as application records.) Tj ET
+0.11 0.17 0.26 rg BT /F2 13 Tf 1 0 0 1 42 665 Tm (Student  /  Students) Tj ET
+0.11 0.17 0.26 rg BT /F1 11 Tf 1 0 0 1 52 643 Tm (PK student_id BIGINT. roll_number and email are unique and required.) Tj ET
+0.11 0.17 0.26 rg BT /F1 11 Tf 1 0 0 1 52 626 Tm (first_name and last_name supply the student display name.) Tj ET
+0.11 0.17 0.26 rg BT /F1 11 Tf 1 0 0 1 52 609 Tm (The verified Google email identifies the normal user.) Tj ET
+0.11 0.17 0.26 rg BT /F2 13 Tf 1 0 0 1 42 567 Tm (Bill  /  Bills) Tj ET
+0.11 0.17 0.26 rg BT /F1 11 Tf 1 0 0 1 52 545 Tm (PK id BIGINT. description, amount, bill_date and deadline are required.) Tj ET
+0.11 0.17 0.26 rg BT /F1 11 Tf 1 0 0 1 52 528 Tm (amount uses DECIMAL\(12,2\). deadline cannot precede bill_date.) Tj ET
+0.11 0.17 0.26 rg BT /F2 13 Tf 1 0 0 1 42 486 Tm (StudentBill  /  Student_Bills) Tj ET
+0.11 0.17 0.26 rg BT /F1 11 Tf 1 0 0 1 52 464 Tm (PK id BIGINT. student_id and bill_id are separate mandatory foreign keys.) Tj ET
+0.11 0.17 0.26 rg BT /F1 11 Tf 1 0 0 1 52 447 Tm (UNIQUE\(student_id, bill_id\) models the many-to-many association.) Tj ET
+0.11 0.17 0.26 rg BT /F2 13 Tf 1 0 0 1 42 405 Tm (StudentPayment  /  Student_Payment) Tj ET
+0.11 0.17 0.26 rg BT /F1 11 Tf 1 0 0 1 52 383 Tm (PK id BIGINT. The pair \(student_id, bill_id\) references the assigned bill.) Tj ET
+0.11 0.17 0.26 rg BT /F1 11 Tf 1 0 0 1 52 366 Tm (description, DECIMAL amount and TIMESTAMP payment_date are required.) Tj ET
+0.11 0.17 0.26 rg BT /F1 11 Tf 1 0 0 1 52 349 Tm (request_id is a UUID, nullable for legacy entries and required by the API.) Tj ET
+0.11 0.17 0.26 rg BT /F1 11 Tf 1 0 0 1 52 332 Tm (The composite unique key prevents duplicate retries within an assignment.) Tj ET
+0.11 0.17 0.26 rg BT /F2 13 Tf 1 0 0 1 42 290 Tm (Derived values and transaction rule) Tj ET
+0.11 0.17 0.26 rg BT /F1 11 Tf 1 0 0 1 52 268 Tm (Paid = SUM\(payment.amount\) for the assigned student and bill.) Tj ET
+0.11 0.17 0.26 rg BT /F1 11 Tf 1 0 0 1 52 251 Tm (Balance = bill.amount - paid. Status derives from balance and due date.) Tj ET
+0.11 0.17 0.26 rg BT /F1 11 Tf 1 0 0 1 52 234 Tm (The service locks the assignment, checks the balance and inserts atomically.) Tj ET
+0.11 0.17 0.26 rg BT /F1 11 Tf 1 0 0 1 52 217 Tm (Admin identity comes from a verified Google email and environment configuration.) Tj ET
+0.33 0.42 0.55 RG 1 w 42 44 m 553 44 l S
+0.11 0.17 0.26 rg BT /F1 9 Tf 1 0 0 1 42 27 Tm (ESD mini project  |  Database design) Tj ET
+0.11 0.17 0.26 rg BT /F1 9 Tf 1 0 0 1 520 27 Tm (2) Tj ET
+endstream
+endobj
+10 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 11 0 R >>
+endobj
+11 0 obj
+<< /Length 3397 >>
+stream
+0.07 0.15 0.26 rg 0 760 595 82 re f
+0.77 0.86 1 rg BT /F2 11 Tf 1 0 0 1 42 810 Tm (ACADEMIC ERP  /  STUDENT FEE PAYMENT) Tj ET
+1 1 1 rg BT /F2 22 Tf 1 0 0 1 42 778 Tm (Implementation design) Tj ET
+0.11 0.17 0.26 rg BT /F2 16 Tf 1 0 0 1 42 726 Tm (create_fees.sql) Tj ET
+0.11 0.17 0.26 rg BT /F1 11 Tf 1 0 0 1 42 704 Tm (Creates the four tables used by the fee payment module.) Tj ET
+0.95 0.97 0.99 rg 38 119 519 559 re f
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 658 Tm (CREATE TABLE IF NOT EXISTS Students \() Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 644 Tm (    student_id BIGINT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,) Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 630 Tm (    roll_number VARCHAR\(30\) NOT NULL UNIQUE,) Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 616 Tm (    first_name VARCHAR\(80\) NOT NULL,) Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 602 Tm (    last_name VARCHAR\(80\) NOT NULL,) Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 588 Tm (    email VARCHAR\(254\) NOT NULL UNIQUE) Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 574 Tm (\);) Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 560 Tm () Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 546 Tm (CREATE TABLE IF NOT EXISTS Bills \() Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 532 Tm (    id BIGINT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,) Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 518 Tm (    description VARCHAR\(180\) NOT NULL,) Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 504 Tm (    amount DECIMAL\(12,2\) NOT NULL,) Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 490 Tm (    bill_date DATE NOT NULL,) Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 476 Tm (    deadline DATE NOT NULL) Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 462 Tm (\);) Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 448 Tm () Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 434 Tm (CREATE TABLE IF NOT EXISTS Student_Bills \() Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 420 Tm (    id BIGINT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,) Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 406 Tm (    student_id BIGINT NOT NULL,) Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 392 Tm (    bill_id BIGINT NOT NULL) Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 378 Tm (\);) Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 364 Tm () Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 350 Tm (CREATE TABLE IF NOT EXISTS Student_Payment \() Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 336 Tm (    id BIGINT GENERATED BY DEFAULT AS IDENTITY PRIMARY KEY,) Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 322 Tm (    student_id BIGINT NOT NULL,) Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 308 Tm (    description VARCHAR\(100\) NOT NULL,) Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 294 Tm (    amount DECIMAL\(12,2\) NOT NULL,) Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 280 Tm (    payment_date TIMESTAMP NOT NULL,) Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 266 Tm (    bill_id BIGINT NOT NULL,) Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 252 Tm (    request_id UUID) Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 238 Tm (\);) Tj ET
+0.33 0.42 0.55 RG 1 w 42 44 m 553 44 l S
+0.11 0.17 0.26 rg BT /F1 9 Tf 1 0 0 1 42 27 Tm (ESD mini project  |  Database design) Tj ET
+0.11 0.17 0.26 rg BT /F1 9 Tf 1 0 0 1 520 27 Tm (3) Tj ET
+endstream
+endobj
+12 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 13 0 R >>
+endobj
+13 0 obj
+<< /Length 2731 >>
+stream
+0.07 0.15 0.26 rg 0 760 595 82 re f
+0.77 0.86 1 rg BT /F2 11 Tf 1 0 0 1 42 810 Tm (ACADEMIC ERP  /  STUDENT FEE PAYMENT) Tj ET
+1 1 1 rg BT /F2 22 Tf 1 0 0 1 42 778 Tm (Implementation design) Tj ET
+0.11 0.17 0.26 rg BT /F2 16 Tf 1 0 0 1 42 726 Tm (alter_fees.sql) Tj ET
+0.11 0.17 0.26 rg BT /F1 11 Tf 1 0 0 1 42 704 Tm (Adds constraints, foreign keys and the instalment history index.) Tj ET
+0.95 0.97 0.99 rg 38 119 519 559 re f
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 658 Tm (ALTER TABLE Bills ADD CONSTRAINT IF NOT EXISTS ck_bill_amount CHECK \(amount > 0\);) Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 644 Tm (ALTER TABLE Bills ADD CONSTRAINT IF NOT EXISTS ck_bill_dates CHECK \(deadline >= bill_date\);) Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 630 Tm () Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 616 Tm (ALTER TABLE Student_Bills ADD CONSTRAINT IF NOT EXISTS uq_assignment UNIQUE \(student_id, bill_id\);) Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 602 Tm (ALTER TABLE Student_Bills ADD CONSTRAINT IF NOT EXISTS fk_assignment_student) Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 588 Tm (    FOREIGN KEY \(student_id\) REFERENCES Students \(student_id\);) Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 574 Tm (ALTER TABLE Student_Bills ADD CONSTRAINT IF NOT EXISTS fk_assignment_bill) Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 560 Tm (    FOREIGN KEY \(bill_id\) REFERENCES Bills \(id\);) Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 546 Tm () Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 532 Tm (ALTER TABLE Student_Payment ADD COLUMN IF NOT EXISTS request_id UUID;) Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 518 Tm (ALTER TABLE Student_Payment ADD CONSTRAINT IF NOT EXISTS fk_payment_assignment) Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 504 Tm (    FOREIGN KEY \(student_id, bill_id\) REFERENCES Student_Bills \(student_id, bill_id\);) Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 490 Tm (ALTER TABLE Student_Payment ADD CONSTRAINT IF NOT EXISTS ck_payment_amount CHECK \(amount > 0\);) Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 476 Tm (ALTER TABLE Student_Payment ADD CONSTRAINT IF NOT EXISTS uq_payment_request) Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 462 Tm (    UNIQUE \(student_id, bill_id, request_id\);) Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 448 Tm (CREATE INDEX IF NOT EXISTS ix_payment_timeline) Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 434 Tm (    ON Student_Payment \(student_id, bill_id, payment_date, id\);) Tj ET
+0.33 0.42 0.55 RG 1 w 42 44 m 553 44 l S
+0.11 0.17 0.26 rg BT /F1 9 Tf 1 0 0 1 42 27 Tm (ESD mini project  |  Database design) Tj ET
+0.11 0.17 0.26 rg BT /F1 9 Tf 1 0 0 1 520 27 Tm (4) Tj ET
+endstream
+endobj
+14 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595 842] /Resources << /Font << /F1 3 0 R /F2 4 0 R /F3 5 0 R >> >> /Contents 15 0 R >>
+endobj
+15 0 obj
+<< /Length 5168 >>
+stream
+0.07 0.15 0.26 rg 0 760 595 82 re f
+0.77 0.86 1 rg BT /F2 11 Tf 1 0 0 1 42 810 Tm (ACADEMIC ERP  /  STUDENT FEE PAYMENT) Tj ET
+1 1 1 rg BT /F2 22 Tf 1 0 0 1 42 778 Tm (Implementation design) Tj ET
+0.11 0.17 0.26 rg BT /F2 16 Tf 1 0 0 1 42 726 Tm (insert_fees.sql) Tj ET
+0.11 0.17 0.26 rg BT /F1 11 Tf 1 0 0 1 42 704 Tm (Seeds two students, four bills and one sample payment for the local demo.) Tj ET
+0.95 0.97 0.99 rg 38 119 519 559 re f
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 658 Tm (INSERT INTO Students \(student_id, roll_number, first_name, last_name, email\)) Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 644 Tm (SELECT 1, 'MT2026001', 'Aanya', 'Rao', 'student@example.test') Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 630 Tm (WHERE NOT EXISTS \(SELECT 1 FROM Students WHERE student_id = 1\);) Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 616 Tm () Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 602 Tm (INSERT INTO Students \(student_id, roll_number, first_name, last_name, email\)) Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 588 Tm (SELECT 2, 'MT2026002', 'Rohan', 'Shah', 'student2@example.test') Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 574 Tm (WHERE NOT EXISTS \(SELECT 1 FROM Students WHERE student_id = 2\);) Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 560 Tm () Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 546 Tm (INSERT INTO Bills \(id, description, amount, bill_date, deadline\)) Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 532 Tm (SELECT 101, 'Semester tuition', 65000.00, CURRENT_DATE, DATEADD\('DAY', 21, CURRENT_DATE\)) Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 518 Tm (WHERE NOT EXISTS \(SELECT 1 FROM Bills WHERE id = 101\);) Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 504 Tm () Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 490 Tm (INSERT INTO Bills \(id, description, amount, bill_date, deadline\)) Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 476 Tm (SELECT 102, 'Hostel accommodation', 18500.00, CURRENT_DATE, DATEADD\('DAY', 35, CURRENT_DATE\)) Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 462 Tm (WHERE NOT EXISTS \(SELECT 1 FROM Bills WHERE id = 102\);) Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 448 Tm () Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 434 Tm (INSERT INTO Bills \(id, description, amount, bill_date, deadline\)) Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 420 Tm (SELECT 103, 'Laboratory fee', 7500.00, DATEADD\('DAY', -28, CURRENT_DATE\),) Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 406 Tm (    DATEADD\('DAY', -7, CURRENT_DATE\)) Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 392 Tm (WHERE NOT EXISTS \(SELECT 1 FROM Bills WHERE id = 103\);) Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 378 Tm () Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 364 Tm (INSERT INTO Bills \(id, description, amount, bill_date, deadline\)) Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 350 Tm (SELECT 104, 'Semester tuition', 48500.00, CURRENT_DATE, DATEADD\('DAY', 21, CURRENT_DATE\)) Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 336 Tm (WHERE NOT EXISTS \(SELECT 1 FROM Bills WHERE id = 104\);) Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 322 Tm () Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 308 Tm (INSERT INTO Student_Bills \(student_id, bill_id\)) Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 294 Tm (SELECT 1, 101 WHERE NOT EXISTS \(SELECT 1 FROM Student_Bills WHERE student_id = 1 AND bill_id = 101\);) Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 280 Tm (INSERT INTO Student_Bills \(student_id, bill_id\)) Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 266 Tm (SELECT 1, 102 WHERE NOT EXISTS \(SELECT 1 FROM Student_Bills WHERE student_id = 1 AND bill_id = 102\);) Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 252 Tm (INSERT INTO Student_Bills \(student_id, bill_id\)) Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 238 Tm (SELECT 1, 103 WHERE NOT EXISTS \(SELECT 1 FROM Student_Bills WHERE student_id = 1 AND bill_id = 103\);) Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 224 Tm (INSERT INTO Student_Bills \(student_id, bill_id\)) Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 210 Tm (SELECT 2, 104 WHERE NOT EXISTS \(SELECT 1 FROM Student_Bills WHERE student_id = 2 AND bill_id = 104\);) Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 196 Tm () Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 182 Tm (INSERT INTO Student_Payment \(student_id, bill_id, amount, description, payment_date, request_id\)) Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 168 Tm (SELECT 1, 101, 15000.00, 'Sample instalment', CURRENT_TIMESTAMP,) Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 154 Tm (    CAST\('00000000-0000-4000-8000-000000000101' AS UUID\)) Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 140 Tm (WHERE NOT EXISTS \(SELECT 1 FROM Student_Payment) Tj ET
+0.11 0.17 0.26 rg BT /F3 8.7 Tf 1 0 0 1 45 126 Tm (    WHERE request_id = CAST\('00000000-0000-4000-8000-000000000101' AS UUID\)\);) Tj ET
+0.33 0.42 0.55 RG 1 w 42 44 m 553 44 l S
+0.11 0.17 0.26 rg BT /F1 9 Tf 1 0 0 1 42 27 Tm (ESD mini project  |  Database design) Tj ET
+0.11 0.17 0.26 rg BT /F1 9 Tf 1 0 0 1 520 27 Tm (5) Tj ET
+endstream
+endobj
+xref
+0 16
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000142 00000 n 
+0000000212 00000 n 
+0000000287 00000 n 
+0000000355 00000 n 
+0000000501 00000 n 
+0000004122 00000 n 
+0000004268 00000 n 
+0000007243 00000 n 
+0000007391 00000 n 
+0000010840 00000 n 
+0000010988 00000 n 
+0000013771 00000 n 
+0000013919 00000 n 
+trailer
+<< /Root 1 0 R /Size 16 >>
+startxref
+19139
+%%EOF
