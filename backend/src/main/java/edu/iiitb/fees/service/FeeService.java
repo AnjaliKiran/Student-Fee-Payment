@@ -1,4 +1,4 @@
-package edu.iiitb.fees;
+package edu.iiitb.fees.service;
 
 import java.math.BigDecimal;
 import java.util.List;
@@ -10,11 +10,12 @@ import org.springframework.transaction.annotation.Isolation;
 import org.springframework.transaction.annotation.Transactional;
 import org.springframework.web.server.ResponseStatusException;
 
-import edu.iiitb.fees.FeeStore.Bill;
-import edu.iiitb.fees.FeeStore.Payment;
+import edu.iiitb.fees.model.Bill;
+import edu.iiitb.fees.model.Payment;
+import edu.iiitb.fees.repository.FeeStore;
 
 @Service
-class FeeService {
+public class FeeService {
     private final FeeStore store;
 
     FeeService(FeeStore store) {
@@ -22,12 +23,20 @@ class FeeService {
     }
 
     @Transactional(readOnly = true, isolation = Isolation.REPEATABLE_READ)
-    Dashboard dashboard(long studentId) {
+    public Dashboard dashboard(long studentId) {
         return new Dashboard(store.studentBills(studentId), store.studentPayments(studentId));
     }
 
+    public List<Bill> adminBills() {
+        return store.allBills();
+    }
+
+    public List<Payment> adminPayments(long studentId, long billId) {
+        return store.billPayments(studentId, billId);
+    }
+
     @Transactional(isolation = Isolation.READ_COMMITTED)
-    PaymentResult pay(long studentId, long billId, PaymentRequest request) {
+    public PaymentResult pay(long studentId, long billId, PaymentRequest request) {
         if (request == null || request.amount() == null || request.requestId() == null
                 || !request.amount().matches("[0-9]{1,10}(\\.[0-9]{1,2})?")) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST,
@@ -59,7 +68,7 @@ class FeeService {
         return new PaymentResult(store.insertPayment(studentId, billId, request.requestId(), amount), true);
     }
 
-    record Dashboard(List<Bill> bills, List<Payment> payments) {}
-    record PaymentRequest(String amount, UUID requestId) {}
-    record PaymentResult(Payment payment, boolean created) {}
+    public record Dashboard(List<Bill> bills, List<Payment> payments) {}
+    public record PaymentRequest(String amount, UUID requestId) {}
+    public record PaymentResult(Payment payment, boolean created) {}
 }

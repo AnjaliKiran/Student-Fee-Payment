@@ -1,6 +1,5 @@
-package edu.iiitb.fees;
+package edu.iiitb.fees.controller;
 
-import java.io.IOException;
 import java.net.http.HttpClient;
 import java.nio.charset.StandardCharsets;
 import java.security.MessageDigest;
@@ -9,7 +8,6 @@ import java.time.Duration;
 import java.time.Instant;
 import java.util.Base64;
 import java.util.List;
-import java.util.Locale;
 
 import com.fasterxml.jackson.annotation.JsonProperty;
 import jakarta.servlet.http.HttpServletRequest;
@@ -17,6 +15,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.core.env.Environment;
 import org.springframework.core.env.Profiles;
+import org.springframework.http.HttpHeaders;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.MediaType;
 import org.springframework.http.client.JdkClientHttpRequestFactory;
@@ -33,33 +32,33 @@ import org.springframework.web.client.RestClientException;
 import org.springframework.web.server.ResponseStatusException;
 import org.springframework.web.util.UriComponentsBuilder;
 
+import edu.iiitb.fees.model.Account;
+import edu.iiitb.fees.service.AuthService;
+
 @RestController
 @RequestMapping("/api/auth")
 class AuthController {
     private static final String OAUTH_ATTEMPT = "googleOAuthAttempt";
     private static final SecureRandom RANDOM = new SecureRandom();
 
-    private final FeeStore store;
+    private final AuthService service;
     private final HttpSessionSecurityContextRepository contexts;
     private final RestClient google;
     private final boolean demo;
     private final String clientId;
     private final String secret;
     private final String redirectUri;
-    private final String adminEmail;
 
-    AuthController(FeeStore store, HttpSessionSecurityContextRepository contexts, Environment environment,
+    AuthController(AuthService service, HttpSessionSecurityContextRepository contexts, Environment environment,
                    @Value("${fees.google.client-id}") String clientId,
                    @Value("${fees.google.client-secret}") String secret,
-                   @Value("${fees.google.redirect-uri}") String redirectUri,
-                   @Value("${fees.admin-email}") String adminEmail) {
-        this.store = store;
+                   @Value("${fees.google.redirect-uri}") String redirectUri) {
+        this.service = service;
         this.contexts = contexts;
         this.demo = environment.acceptsProfiles(Profiles.of("demo"));
         this.clientId = clientId;
         this.secret = secret;
         this.redirectUri = redirectUri;
-        this.adminEmail = adminEmail.strip().toLowerCase(Locale.ROOT);
         var client = HttpClient.newBuilder().connectTimeout(Duration.ofSeconds(5)).build();
         var requests = new JdkClientHttpRequestFactory(client);
         requests.setReadTimeout(Duration.ofSeconds(10));
@@ -79,12 +78,7 @@ class AuthController {
         if (login == null || login.email() == null) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Choose a demo account.");
         }
-        Account account = switch (login.email()) {
-            case "admin@example.test" -> new Account(null, "Finance administrator", login.email(), "ADMIN");
-            case "student@example.test" -> store.studentByRoll("MT2026001");
-            case "student2@example.test" -> store.studentByRoll("MT2026002");
-            default -> null;
-        };
+        Account account = service.demoAccount(login.email());
         if (account == null) {
             throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Demo account was not found.");
         }
@@ -95,7 +89,7 @@ class AuthController {
     @GetMapping("/google")
     void googleLogin(HttpServletRequest request, HttpServletResponse response) throws Exception {
         if (!googleEnabled()) {
-            response.sendRedirect("/?login=unavailable");
+            redirectToPortal(response, "/?login=unavailable");
             return;
         }
         String state = randomToken();
@@ -115,7 +109,7 @@ class AuthController {
     @GetMapping("/google/callback")
     void googleCallback(@RequestParam(required = false) String code,
                         @RequestParam(required = false) String state,
-                        HttpServletRequest request, HttpServletResponse response) throws IOException {
+                        HttpServletRequest request, HttpServletResponse response) {
         var session = request.getSession(false);
         OAuthAttempt attempt = null;
         if (session != null) {
@@ -128,7 +122,7 @@ class AuthController {
         }
         if (!googleEnabled() || code == null || attempt == null || !attempt.state().equals(state)
                 || attempt.created().plusSeconds(300).isBefore(Instant.now())) {
-            response.sendRedirect("/?login=failed");
+            redirectToPortal(response, "/?login=failed");
             return;
         }
         Account account;
@@ -144,35 +138,29 @@ class AuthController {
                 .contentType(MediaType.APPLICATION_FORM_URLENCODED).body(form)
                 .retrieve().body(TokenResponse.class);
             if (token == null || token.accessToken() == null) {
-                response.sendRedirect("/?login=failed");
+                redirectToPortal(response, "/?login=failed");
                 return;
             }
             var identity = google.get().uri("https://openidconnect.googleapis.com/v1/userinfo")
                 .headers(headers -> headers.setBearerAuth(token.accessToken()))
                 .retrieve().body(GoogleIdentity.class);
-            account = googleAccount(identity);
+            account = identity == null ? null : service.googleAccount(identity.email(), identity.verified());
         } catch (RestClientException failure) {
-            response.sendRedirect("/?login=failed");
+            redirectToPortal(response, "/?login=failed");
             return;
         }
         if (account == null) {
-            response.sendRedirect("/?login=denied");
+            redirectToPortal(response, "/?login=denied");
             return;
         }
         signIn(account, request, response);
-        response.sendRedirect("/");
+        redirectToPortal(response, "/");
     }
 
-    private Account googleAccount(GoogleIdentity identity) {
-        if (identity == null || !identity.verified() || identity.email() == null) {
-            return null;
-        }
-        String email = identity.email().toLowerCase(Locale.ROOT);
-        Account student = store.studentByEmail(email);
-        if (email.equals(adminEmail)) {
-            return student == null ? new Account(null, "Finance administrator", email, "ADMIN") : null;
-        }
-        return student;
+    private static void redirectToPortal(HttpServletResponse response, String location) {
+        // A relative Location keeps the browser on the origin that served the callback.
+        response.setStatus(HttpServletResponse.SC_FOUND);
+        response.setHeader(HttpHeaders.LOCATION, location);
     }
 
     private void signIn(Account account, HttpServletRequest request, HttpServletResponse response) {
@@ -202,7 +190,6 @@ class AuthController {
         return Base64.getUrlEncoder().withoutPadding().encodeToString(bytes);
     }
 
-    record Account(Long studentId, String name, String email, String role) {}
     record SessionView(Account account, String csrfToken, String csrfHeader, boolean googleEnabled, boolean demoEnabled) {}
     record DemoLogin(String email) {}
     private record OAuthAttempt(String state, String verifier, Instant created) {}
