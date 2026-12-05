@@ -1,9 +1,9 @@
 INSERT INTO Students (student_id, roll_number, first_name, last_name, email)
-SELECT 1, 'MT2026001', 'Aanya', 'Rao', 'student@example.test'
+SELECT 1, 'MT2026001', 'Anjali', 'Kiran', 'anjalikiran1729@gmail.com'
 WHERE NOT EXISTS (SELECT 1 FROM Students WHERE student_id = 1);
 
 INSERT INTO Students (student_id, roll_number, first_name, last_name, email)
-SELECT 2, 'MT2026002', 'Rohan', 'Shah', 'student2@example.test'
+SELECT 2, 'MT2026002', 'Ayush', 'Raj', 'rajayush0751@gmail.com'
 WHERE NOT EXISTS (SELECT 1 FROM Students WHERE student_id = 2);
 
 INSERT INTO Bills (id, description, amount, bill_date, deadline)

@@ -1,4 +1,4 @@
-package edu.iiitb.fees;
+package edu.iiitb.fees.controller;
 
 import java.util.List;
 
@@ -6,21 +6,20 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.*;
 
-import edu.iiitb.fees.AuthController.Account;
-import edu.iiitb.fees.FeeService.Dashboard;
-import edu.iiitb.fees.FeeService.PaymentRequest;
-import edu.iiitb.fees.FeeStore.Bill;
-import edu.iiitb.fees.FeeStore.Payment;
+import edu.iiitb.fees.model.Account;
+import edu.iiitb.fees.model.Bill;
+import edu.iiitb.fees.model.Payment;
+import edu.iiitb.fees.service.FeeService;
+import edu.iiitb.fees.service.FeeService.Dashboard;
+import edu.iiitb.fees.service.FeeService.PaymentRequest;
 
 @RestController
 @RequestMapping("/api")
 class FeeController {
     private final FeeService service;
-    private final FeeStore store;
 
-    FeeController(FeeService service, FeeStore store) {
+    FeeController(FeeService service) {
         this.service = service;
-        this.store = store;
     }
 
     @GetMapping("/student/dashboard")
@@ -37,11 +36,11 @@ class FeeController {
 
     @GetMapping("/admin/bills")
     List<Bill> adminBills() {
-        return store.allBills();
+        return service.adminBills();
     }
 
     @GetMapping("/admin/students/{studentId}/bills/{billId}/payments")
     List<Payment> adminPayments(@PathVariable long studentId, @PathVariable long billId) {
-        return store.billPayments(studentId, billId);
+        return service.adminPayments(studentId, billId);
     }
 }
