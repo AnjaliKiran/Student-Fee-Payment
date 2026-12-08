@@ -15,3 +15,9 @@ ALTER TABLE Student_Payment ADD CONSTRAINT IF NOT EXISTS uq_payment_request
     UNIQUE (student_id, bill_id, request_id);
 CREATE INDEX IF NOT EXISTS ix_payment_timeline
     ON Student_Payment (student_id, bill_id, payment_date, id);
+
+
+CREATE TABLE IF NOT EXISTS Portal_Credentials (
+    email VARCHAR(320) PRIMARY KEY,
+    password_hash VARCHAR(60) NOT NULL
+);

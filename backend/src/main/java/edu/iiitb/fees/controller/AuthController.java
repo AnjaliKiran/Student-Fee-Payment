@@ -39,6 +39,7 @@ import edu.iiitb.fees.service.AuthService;
 @RequestMapping("/api/auth")
 class AuthController {
     private static final String OAUTH_ATTEMPT = "googleOAuthAttempt";
+    private static final String GOOGLE_SIGN_IN = "googleSignIn";
     private static final SecureRandom RANDOM = new SecureRandom();
 
     private final AuthService service;
@@ -66,8 +67,39 @@ class AuthController {
     }
 
     @GetMapping("/session")
-    SessionView session(@AuthenticationPrincipal Account account, CsrfToken csrf) {
-        return new SessionView(account, csrf.getToken(), csrf.getHeaderName(), googleEnabled(), demo);
+    SessionView session(@AuthenticationPrincipal Account account, CsrfToken csrf, HttpServletRequest request) {
+        boolean canSetPassword = account != null && googleSession(request) && !service.hasPassword(account);
+        return new SessionView(account, csrf.getToken(), csrf.getHeaderName(), googleEnabled(), demo, canSetPassword);
+    }
+
+    @PostMapping("/password/login")
+    Account passwordLogin(@RequestBody PasswordLogin login, HttpServletRequest request, HttpServletResponse response) {
+        Account account = service.passwordAccount(login.email(), login.password());
+        if (account == null) {
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "The email or password is incorrect.");
+        }
+        signIn(account, request, response);
+        return account;
+    }
+
+    @PostMapping("/password")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    void createPassword(@AuthenticationPrincipal Account account, @RequestBody NewPassword body,
+                        HttpServletRequest request) {
+        if (!googleSession(request)) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Sign in with Google to set a portal password.");
+        }
+        if (!AuthService.validPassword(body.password())) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Use at least 12 characters and at most 72 UTF-8 bytes.");
+        }
+        if (!service.createPassword(account, body.password())) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "A password is already set for this account.");
+        }
+    }
+
+    private static boolean googleSession(HttpServletRequest request) {
+        var session = request.getSession(false);
+        return session != null && Boolean.TRUE.equals(session.getAttribute(GOOGLE_SIGN_IN));
     }
 
     @PostMapping("/demo")
@@ -154,6 +186,7 @@ class AuthController {
             return;
         }
         signIn(account, request, response);
+        request.getSession().setAttribute(GOOGLE_SIGN_IN, true);
         redirectToPortal(response, "/");
     }
 
@@ -190,7 +223,10 @@ class AuthController {
         return Base64.getUrlEncoder().withoutPadding().encodeToString(bytes);
     }
 
-    record SessionView(Account account, String csrfToken, String csrfHeader, boolean googleEnabled, boolean demoEnabled) {}
+    record SessionView(Account account, String csrfToken, String csrfHeader, boolean googleEnabled,
+                       boolean demoEnabled, boolean canSetPassword) {}
+    record PasswordLogin(String email, String password) {}
+    record NewPassword(String password) {}
     record DemoLogin(String email) {}
     private record OAuthAttempt(String state, String verifier, Instant created) {}
     private record TokenResponse(@JsonProperty("access_token") String accessToken) {}

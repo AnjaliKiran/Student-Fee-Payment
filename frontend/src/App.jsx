@@ -25,12 +25,12 @@ export default function App() {
 
   useEffect(() => { refresh(); }, []);
 
-  async function login(email) {
+  async function login(path, credentials) {
     if (authBusy) return;
     setAuthBusy(true);
     setError('');
     try {
-      await post('/auth/demo', session, { email });
+      await post(path, session, credentials);
       history.replaceState(null, '', '/');
       await refresh();
     } catch (failure) { setError(failure.message); }
@@ -52,8 +52,11 @@ export default function App() {
   }
 
   if (loading) return <main className="loading" role="status">Loading Academic ERP…</main>;
-  if (!session?.account) return <Login session={session} error={error} onLogin={login} onRetry={() => {
+  if (!session?.account) return <Login session={session} error={error} busy={authBusy}
+    onLogin={(email, password) => login('/auth/password/login', { email, password })}
+    onDemo={email => login('/auth/demo', { email })} onRetry={() => {
     setError(''); refresh();
   }} />;
-  return <>{error && <Banner>{error}</Banner>}<Portal session={session} onLogout={logout} onExpired={expired} /></>;
+  return <>{error && <Banner>{error}</Banner>}<Portal session={session} onLogout={logout} onExpired={expired}
+    onPasswordSet={() => setSession(previous => ({ ...previous, canSetPassword: false }))} /></>;
 }

@@ -25,7 +25,7 @@ class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers(HttpMethod.GET, "/api/auth/session", "/api/auth/google",
                     "/api/auth/google/callback").permitAll()
-                .requestMatchers(HttpMethod.POST, "/api/auth/demo").permitAll()
+                .requestMatchers(HttpMethod.POST, "/api/auth/demo", "/api/auth/password/login").permitAll()
                 .requestMatchers("/api/student/**").hasRole("STUDENT")
                 .requestMatchers("/api/admin/**").hasRole("ADMIN")
                 .requestMatchers("/api/**").authenticated()

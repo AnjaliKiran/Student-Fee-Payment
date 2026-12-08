@@ -133,3 +133,11 @@ progress { width: 100%; height: .65rem; accent-color: var(--blue); }
   .topbar > span, .avatar { display: none; }
   .account { width: 100%; justify-content: space-between; }
 }
+
+
+.password-form { display: grid; gap: .75rem; }
+.password-form label { display: grid; gap: .35rem; font-weight: 600; }
+.password-form input { width: 100%; padding: .65rem .75rem; border: 1px solid #aebbc9; border-radius: .5rem; font: inherit; }
+.password-panel { margin-bottom: 1rem; padding: 1rem; }
+.password-panel summary { cursor: pointer; font-weight: 700; }
+.password-panel .password-form { max-width: 26rem; margin-top: .75rem; }
